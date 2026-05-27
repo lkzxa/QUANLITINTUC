@@ -1,0 +1,28 @@
+# Build output
+target/
+build/
+*.class
+*.war
+
+# IDE files
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+
+# Local runtime files
+media/
+logs/
+*.log
+
+# Local configuration and secrets
+.env
+application-local.properties
+
+# Dependency binaries are managed by Maven
+src/main/webapp/WEB-INF/lib/*.jar
+
+# OS files
+.DS_Store
+Thumbs.db

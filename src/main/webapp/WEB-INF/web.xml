@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>QLTinTuc - XYZ News</display-name>
+
+    <!-- Welcome file: redirect root về HomeServlet -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- MIME types cho file tĩnh -->
+    <mime-mapping>
+        <extension>css</extension>
+        <mime-type>text/css</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>js</extension>
+        <mime-type>application/javascript</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>png</extension>
+        <mime-type>image/png</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>jpg</extension>
+        <mime-type>image/jpeg</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>gif</extension>
+        <mime-type>image/gif</mime-type>
+    </mime-mapping>
+
+    <!-- Servlet: Trang chủ - chỉ map /home, KHÔNG map / -->
+    <servlet>
+        <servlet-name>HomeServlet</servlet-name>
+        <servlet-class>controller.HomeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>HomeServlet</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet: Danh sách bản tin theo loại -->
+    <servlet>
+        <servlet-name>NewsListServlet</servlet-name>
+        <servlet-class>controller.NewsListServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NewsListServlet</servlet-name>
+        <url-pattern>/tin-tuc</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet: Chi tiết bản tin -->
+    <servlet>
+        <servlet-name>NewsDetailServlet</servlet-name>
+        <servlet-class>controller.NewsDetailServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NewsDetailServlet</servlet-name>
+        <url-pattern>/chi-tiet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet: Đăng ký nhận bản tin -->
+    <servlet>
+        <servlet-name>NewsletterServlet</servlet-name>
+        <servlet-class>controller.NewsletterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NewsletterServlet</servlet-name>
+        <url-pattern>/dang-ky-tin</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet: Đăng nhập / Đăng xuất -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/dang-nhap</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/dang-xuat</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin: Quản lý tin tức -->
+    <servlet>
+        <servlet-name>AdminNewsServlet</servlet-name>
+        <servlet-class>controller.admin.AdminNewsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminNewsServlet</servlet-name>
+        <url-pattern>/admin/tin-tuc</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin: Quản lý loại tin -->
+    <servlet>
+        <servlet-name>AdminCategoryServlet</servlet-name>
+        <servlet-class>controller.admin.AdminCategoryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminCategoryServlet</servlet-name>
+        <url-pattern>/admin/loai-tin</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin: Quản lý người dùng -->
+    <servlet>
+        <servlet-name>AdminUserServlet</servlet-name>
+        <servlet-class>controller.admin.AdminUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminUserServlet</servlet-name>
+        <url-pattern>/admin/nguoi-dung</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin: Quản lý newsletter -->
+    <servlet>
+        <servlet-name>AdminNewsletterServlet</servlet-name>
+        <servlet-class>controller.admin.AdminNewsletterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminNewsletterServlet</servlet-name>
+        <url-pattern>/admin/newsletter</url-pattern>
+    </servlet-mapping>
+
+    <!-- Trang lỗi -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error404.jsp</location>
+    </error-page>
+
+    <!-- Session timeout: 30 phút -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- Encoding filter - chỉ áp dụng cho Servlet/JSP -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>controller.EncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Auth filter for admin -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>controller.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+
+</web-app>
